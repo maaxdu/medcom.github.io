@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Satellite-supported coordination for rural first responders.">
+  <title>MedCom | Rural emergency communication, with backup</title>
+  <style>
+    :root { --ink:#0e2c42; --blue:#146286; --teal:#087f82; --mint:#eaf7f5; --ice:#f4f8fa; --line:#d7e2e7; --red:#c8514b; --muted:#587080; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); font:16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    .eyebrow { margin:0 0 14px; color:var(--teal); font-size:.73rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; }
+    h1,h2,h3,p { margin-top:0; } h1 { font-size:clamp(2.45rem,5vw,4.5rem); line-height:1.06; letter-spacing:-.045em; margin-bottom:22px; } h2 { font-size:clamp(1.75rem,3vw,2.6rem); letter-spacing:-.035em; line-height:1.15; margin-bottom:16px; } h3 { font-size:1.1rem; margin-bottom:7px; }
+    .button { display:inline-flex; justify-content:center; align-items:center; min-height:47px; padding:0 23px; border:1px solid var(--blue); border-radius:3px; background:var(--blue); color:#fff; font-weight:750; transition:.18s ease; cursor:pointer; }
+    .button:hover { background:#0b506f; border-color:#0b506f; transform:translateY(-1px); } .button.ghost { background:#fff; color:var(--blue); } .button.ghost:hover { background:var(--ice); }
+    header { height:80px; display:flex; align-items:center; justify-content:space-between; }
+    .logo { display:flex; gap:10px; align-items:center; font-size:1.45rem; font-weight:800; letter-spacing:-.055em; }
+    .logo-mark { position:relative; width:29px; height:29px; border:7px solid var(--teal); border-radius:50%; } .logo-mark:after { content:""; position:absolute; width:7px; height:7px; background:var(--red); border-radius:50%; top:-5px; right:-7px; }
+    nav { display:flex; align-items:center; gap:28px; font-size:.92rem; font-weight:650; } nav a:not(.button) { color:#416071; } nav a:not(.button):hover { color:var(--blue); }
+    .hero { position:relative; overflow:hidden; background:linear-gradient(115deg,#f5fafb 0%,#edf6f7 52%,#e2f0ef 100%); padding:88px 0 78px; border-top:1px solid #e1ecee; }
+    .hero-grid { display:grid; grid-template-columns:1.08fr .92fr; align-items:center; gap:70px; }
+    .hero-copy { max-width:670px; } .hero-copy > p:not(.eyebrow) { max-width:600px; color:#3f5d6d; font-size:1.16rem; margin-bottom:30px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; } .small-note { display:block; margin-top:14px; color:#69808c; font-size:.77rem; }
+    .signal-card { position:relative; min-height:365px; border-radius:7px; overflow:hidden; background:linear-gradient(160deg,#164a67,#0e7680); box-shadow:0 20px 44px rgba(21,65,82,.18); color:white; padding:31px; }
+    .signal-card:before { content:""; position:absolute; width:430px; height:430px; border:1px solid rgba(255,255,255,.14); border-radius:50%; right:-220px; top:-125px; box-shadow:0 0 0 44px rgba(255,255,255,.05),0 0 0 89px rgba(255,255,255,.04),0 0 0 138px rgba(255,255,255,.035); }
+    .signal-title { position:relative; font-weight:760; letter-spacing:-.02em; font-size:1.25rem; } .incident { position:absolute; z-index:1; bottom:27px; left:27px; right:27px; background:#fff; color:var(--ink); padding:18px 19px; box-shadow:0 12px 25px rgba(0,31,50,.16); }
+    .incident .status { color:var(--teal); font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; font-weight:800; } .incident strong { display:block; font-size:1rem; margin:3px 0 10px; } .pill { display:inline-flex; align-items:center; gap:6px; color:#49707b; font-size:.76rem; } .dot { width:7px;height:7px;border-radius:50%;background:#40a996; }
+    .trust { border-bottom:1px solid var(--line); padding:23px 0; } .trust .wrap { display:flex; gap:22px; align-items:center; color:#607a86; font-size:.88rem; } .trust strong { color:var(--ink); }
+    section { padding:86px 0; } .intro { display:grid; grid-template-columns:.8fr 1.2fr; gap:95px; align-items:start; } .intro p { color:var(--muted); font-size:1.08rem; max-width:680px; }
+    .features { background:var(--ice); } .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:38px; } .feature { padding:28px 25px; min-height:225px; background:#fff; border:1px solid #dfe9ec; border-top:4px solid var(--teal); } .icon { display:grid; place-items:center; width:39px; height:39px; margin-bottom:19px; background:var(--mint); color:var(--teal); font-weight:850; font-size:1.2rem; }
+    .feature p { color:var(--muted); font-size:.94rem; }
+    .capability { display:grid; grid-template-columns:.85fr 1.15fr; gap:75px; align-items:start; } .capability > div > p { color:var(--muted); }
+    table { width:100%; border-collapse:collapse; background:#fff; font-size:.92rem; } th,td { padding:15px 17px; text-align:left; border-bottom:1px solid var(--line); vertical-align:top; } th { width:32%; color:var(--blue); font-size:.76rem; letter-spacing:.04em; text-transform:uppercase; background:#f5f9fa; } tr:last-child th,tr:last-child td { border-bottom:none; }
+    .interest { background:var(--ink); color:white; padding:76px 0; } .interest-grid { display:grid; grid-template-columns:1fr .85fr; gap:75px; align-items:center; } .interest p { color:#bfd3db; max-width:570px; } .interest .eyebrow { color:#70d3c2; }
+    .form-box { background:#fff; color:var(--ink); padding:28px; border-radius:4px; } label { display:block; margin-bottom:7px; font-size:.84rem; font-weight:750; } input { width:100%; padding:13px; border:1px solid #c9d8dd; border-radius:2px; font:inherit; margin-bottom:14px; } input:focus { outline:3px solid #a9deda; border-color:var(--teal); } .form-box .button { width:100%; } .form-footnote { font-size:.73rem; color:#66808b; margin:13px 0 0; } .thank-you { display:none; text-align:center; padding:22px 8px; } .thank-you h3 { color:var(--teal); font-size:1.35rem; }
+    footer { padding:26px 0; color:#66808b; font-size:.8rem; } footer .wrap { display:flex; justify-content:space-between; gap:14px; } footer strong { color:var(--ink); }
+    @media (max-width:780px) { nav a:not(.button) { display:none; } header{height:68px}.hero{padding:58px 0}.hero-grid,.intro,.capability,.interest-grid{grid-template-columns:1fr;gap:38px}.signal-card{min-height:300px}.feature-grid{grid-template-columns:1fr}.trust .wrap{align-items:flex-start}.intro{gap:10px}section{padding:62px 0}.interest{padding:60px 0} footer .wrap { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="logo" href="#top" aria-label="MedCom home"><span class="logo-mark" aria-hidden="true"></span>MedCom</a>
+    <nav aria-label="Primary navigation"><a href="#how-it-works">How it works</a><a href="#interest">Join the pilot</a></nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Rural EMS communication</p>
+          <h1>Stay coordinated when coverage falls away.</h1>
+          <p>MedCom explores satellite-supported backup communication for rural first responders—helping teams share incident locations, align response, and prepare a clear field-to-care handoff.</p>
+          <div class="hero-actions"><a class="button" href="#interest">Join the pilot list</a><button class="button ghost" id="downloadBrief" type="button">Download overview</button></div>
+          <span class="small-note">MedCom supports—not replaces—911, dispatch, radio, and clinical systems.</span>
+        </div>
+        <div class="signal-card" aria-label="Illustration of a coordinated incident message">
+          <div class="signal-title">A clear link when the usual one is unreliable.</div>
+          <div class="incident"><span class="status">Incident coordination</span><strong>Remote response · Location shared</strong><span class="pill"><i class="dot"></i> Satellite backup channel available</span></div>
+        </div>
+      </div>
+    </section>
+    <aside class="trust"><div class="wrap"><strong>Reliable coordination starts with a clear connection.</strong><span>Built for the moments when cellular and radio coverage are weak.</span></div></aside>
+    <section id="how-it-works"><div class="wrap intro"><div><p class="eyebrow">Why MedCom</p><h2>When coverage falls away, coordination shouldn’t.</h2></div><div><p>Remote terrain can make it hard to communicate exact locations, access routes, and critical updates. Details get repeated over calls and can arrive incomplete at handoff.</p><p>MedCom helps participating response teams stay aligned with satellite-supported backup messaging, shared incident context, and a clearer field-to-care handoff.</p></div></div></section>
+    <section class="features"><div class="wrap"><p class="eyebrow">A clearer response path</p><h2>Keep the right details moving.</h2><div class="feature-grid"><article class="feature"><div class="icon">↗</div><h3>Coordinate response</h3><p>Keep participating responders aligned on critical incident updates when normal communication paths are unreliable.</p></article><article class="feature"><div class="icon">⌖</div><h3>Share location &amp; access</h3><p>Send an exact scene location, approach route, and key access details without repeated verbal directions.</p></article><article class="feature"><div class="icon">✓</div><h3>Prepare the handoff</h3><p>Bring key field information into one clear summary for EMS and receiving-care teams.</p></article></div></div></section>
+    <section class="interest" id="interest"><div class="wrap interest-grid"><div><p class="eyebrow">Early access</p><h2>Bring a stronger backup layer to rural response.</h2><p>Join the MedCom pilot list for updates and an opportunity to share how your team handles low-coverage incidents.</p></div><div class="form-box"><form id="interestForm"><label for="email">Work email</label><input id="email" name="email" type="email" placeholder="you@agency.org" autocomplete="email" required><button class="button" type="submit">Request early access</button><p class="form-footnote">Pilot interest only. Your email is stored only in this browser; nothing is sent.</p></form><div class="thank-you" id="thankYou" aria-live="polite"><h3>You’re on the pilot list.</h3><p>Thanks for your interest in MedCom. We appreciate your perspective on rural response.</p><button class="button ghost" type="button" id="submitAnother">Submit another email</button></div></div></div></section>
+  </main>
+  <footer><div class="wrap"><span><strong>MedCom</strong></span><span>Satellite-supported communication for rural response</span></div></footer>
+  <script>
+    const form = document.getElementById('interestForm'); const thanks = document.getElementById('thankYou');
+    form.addEventListener('submit', event => { event.preventDefault(); const email = document.getElementById('email').value.trim(); const entries = JSON.parse(localStorage.getItem('medcomInterest') || '[]'); entries.push({ email, submittedAt: new Date().toISOString() }); localStorage.setItem('medcomInterest', JSON.stringify(entries)); form.style.display = 'none'; thanks.style.display = 'block'; });
+    document.getElementById('submitAnother').addEventListener('click', () => { form.reset(); form.style.display = 'block'; thanks.style.display = 'none'; document.getElementById('email').focus(); });
+    document.getElementById('downloadBrief').addEventListener('click', () => { const brief = `MEDCOM — OVERVIEW\n\nMedCom supports rural first responders with satellite-backed coordination when cellular and radio coverage are unreliable.\n\nHOW MEDCOM HELPS\n• Satellite-supported backup messaging\n• Shared incident location and route details\n• Simple responder coordination channel\n• Delivery and acknowledgement status\n• Clear field-to-care handoff summaries\n\nMedCom supports—not replaces—911, dispatch, radio, ePCR, EHR, agency protocols, or hospital systems.\n\nMedCom | Satellite-supported communication for rural response`; const url = URL.createObjectURL(new Blob([brief], {type:'text/plain'})); const link = Object.assign(document.createElement('a'), {href:url, download:'medcom-overview.txt'}); link.click(); URL.revokeObjectURL(url); });
+  </script>
+</body>
+</html>
